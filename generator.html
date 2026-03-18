@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PERFECT IMAGE</title>
+  <style>
+    body 
+	{ 
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 400px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    p {
+      font-size: 14px;
+      color: #777;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 15px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 5px rgba(102,126,234,0.5);
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #667eea;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #5a67d8;
+      transform: scale(1.05);
+    }
+
+    #result {
+      margin-top: 20px;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 15px;
+      margin-top: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .loading {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #666;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0% {opacity: 0.3;}
+      50% {opacity: 1;}
+      100% {opacity: 0.3;}
+    }
+  </style>
+</head>
+<body> 
+	<header style="position:absolute; top:20px; left:30px;">
+    <a href="index.html" style="color:white; text-decoration:none;">⬅ Back Home</a>
+    </header>
+
+  <div class="container">
+    <h1>✨ PERFECT IMAGE</h1>
+    <p>AI-аар хийсэн гайхалтай зургуудыг хүлээн авна уу.</p>
+
+    <input type="text" id="prompt" placeholder="Энд бичнэ...">
+    <br>
+    <button id="generateBtn">Боловсруулах</button>
+
+    <div id="result"></div>
+  </div>
+
+  <!-- Puter SDK -->
+  <script src="https://js.puter.com/v2/"></script>
+
+  <script>
+    const button = document.getElementById("generateBtn");
+    const resultDiv = document.getElementById("result");
+
+    button.addEventListener("click", async () => {
+      const prompt = document.getElementById("prompt").value.trim();
+
+      if (!prompt) {
+        alert("Уран сэтгэмжээ урал!");
+        return;
+      }
+
+      resultDiv.innerHTML = "<div class='loading'>⏳ Боловсруулж байна... түр хүлээнэ үү!</div>";
+
+      try {
+        const imageElement = await puter.ai.txt2img(prompt, { model: "gpt-image-1.5" });
+        resultDiv.innerHTML = "";
+        resultDiv.appendChild(imageElement);
+      } catch (error) {
+        console.error(error);
+        resultDiv.innerHTML = "Үг үсгийн алдаа болон хориглогдох үг ашигласан байна.";
+      }
+    });
+  </script>
+
+</body>
+</html>
